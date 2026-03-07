@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="top-app-bar">
+        <span class="top-app-bar-title" data-i18n="appTitle">Tools</span>
+        <div class="top-app-bar-actions">
+            <div class="lang-select-wrapper">
+                <select class="lang-select" id="langSelect" aria-label="Language">
+                    <option value="en">EN</option>
+                    <option value="ru">RU</option>
+                </select>
+                <span class="material-icons-round lang-select-icon">expand_more</span>
+            </div>
+            <button class="icon-button" id="themeToggle" aria-label="Toggle theme">
+                <span class="material-icons-round" id="themeIcon">light_mode</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <p class="hero-eyebrow" data-i18n="eyebrow">Dashboard</p>
+            <h1 class="hero-title" data-i18n="heroTitle">Welcome!</h1>
+            <p class="hero-subtitle" data-i18n="heroSubtitle">A collection of useful browser-based utilities. All tools
+                run locally — nothing is sent to a server.</p>
+        </section>
+
+        <div class="divider"></div>
+
+        <p class="section-label" data-i18n="sectionLabel">Utilities</p>
+
+        <nav>
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a href="/ktools/hello">
+                        <div class="nav-item-icon"><span class="material-icons-round">waving_hand</span></div>
+                        <div class="nav-item-content">
+                            <div class="nav-item-title" data-i18n="helloTitle">Hello page</div>
+                            <div class="nav-item-desc" data-i18n="helloDesc">A simple greeting page</div>
+                        </div>
+                        <span class="material-icons-round nav-item-chevron">chevron_right</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/ktools/pgen">
+                        <div class="nav-item-icon"><span class="material-icons-round">password</span></div>
+                        <div class="nav-item-content">
+                            <div class="nav-item-title" data-i18n="pgenTitle">Password generator</div>
+                            <div class="nav-item-desc" data-i18n="pgenDesc">Secure, customizable passwords generated in
+                                your browser</div>
+                        </div>
+                        <span class="material-icons-round nav-item-chevron">chevron_right</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/ktools/uuid">
+                        <div class="nav-item-icon"><span class="material-icons-round">tag</span></div>
+                        <div class="nav-item-content">
+                            <div class="nav-item-title" data-i18n="uuidTitle">UUID v4 generator</div>
+                            <div class="nav-item-desc" data-i18n="uuidDesc">Generate universally unique identifiers
+                            </div>
+                        </div>
+                        <span class="material-icons-round nav-item-chevron">chevron_right</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/ktools/binclock">
+                        <div class="nav-item-icon"><span class="material-icons-round">schedule</span></div>
+                        <div class="nav-item-content">
+                            <div class="nav-item-title" data-i18n="binclockTitle">Binary clock</div>
+                            <div class="nav-item-desc" data-i18n="binclockDesc">Tell time in binary — a nerdy classic
+                            </div>
+                        </div>
+                        <span class="material-icons-round nav-item-chevron">chevron_right</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/ktools/base64">
+                        <div class="nav-item-icon"><span class="material-icons-round">lock</span></div>
+                        <div class="nav-item-content">
+                            <div class="nav-item-title" data-i18n="base64Title">Base64 Tool</div>
+                            <div class="nav-item-desc" data-i18n="base64Desc">Encode and decode Base64 text and files
+                            </div>
+                        </div>
+                        <span class="material-icons-round nav-item-chevron">chevron_right</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </main>
+
+    <footer>
+        <span data-i18n="footerText">Built with Material Design 3</span>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

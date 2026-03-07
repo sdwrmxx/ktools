@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Base64 Tool</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="/ktools/icon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/ktools/icon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/ktools/icon/favicon-16x16.png">
+    <link rel="manifest" href="/ktools/icon/site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="top-app-bar">
+        <button class="icon-button" onclick="history.back()" aria-label="Back">
+            <span class="material-icons-round">arrow_back</span>
+        </button>
+        <span class="top-app-bar-title" data-i18n="pageTitle">Base64 Tool</span>
+        <div class="top-app-bar-actions">
+            <div class="lang-select-wrapper">
+                <select class="lang-select" id="langSelect" aria-label="Language">
+                    <option value="en">EN</option>
+                    <option value="ru">RU</option>
+                </select>
+                <span class="material-icons-round lang-select-icon">expand_more</span>
+            </div>
+            <button class="icon-button" id="themeToggle" aria-label="Toggle theme">
+                <span class="material-icons-round" id="themeIcon">light_mode</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <a class="back-link" href="/ktools/home">
+            <span class="material-icons-round">home</span>
+            <span data-i18n="backLink">Home</span>
+        </a>
+
+        <div class="page-header">
+            <h1 data-i18n="pageTitle">Base64 Tool</h1>
+            <p data-i18n="pageDesc">Encode text or files to Base64, or decode Base64 back to plaintext. All operations
+                run locally in your browser.</p>
+        </div>
+
+        <!-- MODE TABS -->
+        <div class="mode-tabs">
+            <button class="mode-tab active" id="tabEncode">
+                <span class="material-icons-round">lock</span>
+                <span data-i18n="tabEncode">Encode</span>
+            </button>
+            <button class="mode-tab" id="tabDecode">
+                <span class="material-icons-round">lock_open</span>
+                <span data-i18n="tabDecode">Decode</span>
+            </button>
+        </div>
+
+        <!-- CONVERTER -->
+        <div class="converter-card">
+            <!-- INPUT -->
+            <div class="field-section">
+                <div class="field-header">
+                    <div class="field-label" id="inputLabel">
+                        <span class="material-icons-round">edit_note</span>
+                        <span data-i18n="inputLabelEncode">Plain text</span>
+                    </div>
+                    <div class="field-actions">
+                        <button class="btn-icon-small" id="clearInputBtn" title="Clear">
+                            <span class="material-icons-round">clear</span>
+                        </button>
+                        <button class="btn-icon-small" id="pasteBtn" title="Paste">
+                            <span class="material-icons-round">content_paste</span>
+                        </button>
+                    </div>
+                </div>
+                <textarea class="textarea-field" id="inputField" placeholder="Enter text to encode…"
+                    data-i18n-placeholder="inputPlaceholderEncode" spellcheck="false" autocomplete="off"></textarea>
+                <div class="char-count" id="inputCharCount">0 chars</div>
+            </div>
+
+            <!-- SWAP -->
+            <div class="swap-row" style="padding: 8px 0;">
+                <button class="swap-btn" id="swapBtn" title="Swap">
+                    <span class="material-icons-round">swap_vert</span>
+                </button>
+            </div>
+
+            <!-- OUTPUT -->
+            <div class="field-section">
+                <div class="field-header">
+                    <div class="field-label" id="outputLabel">
+                        <span class="material-icons-round">data_object</span>
+                        <span data-i18n="outputLabelEncode">Base64</span>
+                    </div>
+                    <div class="field-actions">
+                        <button class="btn-icon-small" id="copyOutputBtn" title="Copy">
+                            <span class="material-icons-round" id="copyOutputIcon">content_copy</span>
+                        </button>
+                        <button class="btn-icon-small" id="downloadOutputBtn" title="Download">
+                            <span class="material-icons-round">download</span>
+                        </button>
+                    </div>
+                </div>
+                <textarea class="textarea-field output-field" id="outputField" placeholder="Result will appear here…"
+                    data-i18n-placeholder="outputPlaceholder" readonly spellcheck="false"></textarea>
+                <div class="char-count" id="outputCharCount">0 chars</div>
+            </div>
+
+            <!-- CONVERT BAR -->
+            <div class="convert-bar">
+                <div class="convert-mode-badge" id="modeBadge">
+                    <span class="material-icons-round">lock</span>
+                    <span id="modeBadgeText" data-i18n="tabEncode">Encode</span>
+                </div>
+                <div class="convert-spacer"></div>
+                <button class="btn-tonal" id="convertBtn">
+                    <span class="material-icons-round" id="convertIcon">arrow_forward</span>
+                    <span id="convertBtnText" data-i18n="convertBtnEncode">Encode</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- STATS -->
+        <div class="stats-card">
+            <div class="stats-card-title" data-i18n="statsLabel">Statistics</div>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-value" id="statInput">0</div>
+                    <div class="stat-label" data-i18n="statInputLabel">Input bytes</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="statOutput">0</div>
+                    <div class="stat-label" data-i18n="statOutputLabel">Output chars</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="statRatio">—</div>
+                    <div class="stat-label" data-i18n="statRatioLabel">Ratio</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FILE -->
+        <div class="file-section">
+            <div class="file-section-title" data-i18n="fileLabel">Encode file to Base64</div>
+            <div class="file-drop-zone" id="dropZone">
+                <span class="material-icons-round file-drop-icon">upload_file</span>
+                <div class="file-drop-text" data-i18n="dropText">Drop a file here or click to browse</div>
+                <div class="file-drop-subtext" data-i18n="dropSubtext">Any file type · Output will appear above</div>
+                <input type="file" id="fileInput" aria-label="File input">
+            </div>
+            <div class="file-result" id="fileResult">
+                <span class="material-icons-round"
+                    style="color: var(--md-sys-color-primary); font-size: 20px;">insert_drive_file</span>
+                <div class="file-result-info">
+                    <div class="file-result-name" id="fileResultName"></div>
+                    <div id="fileResultSize"></div>
+                </div>
+                <button class="btn-tonal" id="fileCopyBtn">
+                    <span class="material-icons-round">content_copy</span>
+                    <span data-i18n="copyBtn">Copy</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <span data-i18n="footerText">Built with Material Design 3</span>
+    </footer>
+
+    <div class="snackbar" id="snackbar" role="status" aria-live="polite">
+        <span class="material-icons-round">check_circle</span>
+        <span id="snackbarText"></span>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

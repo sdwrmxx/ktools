@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 — Page not found</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="/ktools/icon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/ktools/icon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/ktools/icon/favicon-16x16.png">
+    <link rel="manifest" href="/ktools/icon/site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link rel="stylesheet" href="404/style.css">
+</head>
+
+<body>
+
+    <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">
+        <span class="material-icons-round" id="themeIcon">light_mode</span>
+    </button>
+
+    <div class="content">
+        <div class="error-code-container">
+            <div class="error-code">404</div>
+            <div class="error-code-overlay">404</div>
+        </div>
+
+        <div class="error-icon">
+            <span class="material-icons-round">search_off</span>
+        </div>
+
+        <h1 class="error-title" data-i18n="title">Page not found</h1>
+        <p class="error-subtitle" data-i18n="subtitle">The page you're looking for doesn't exist or has been moved.
+            Double-check the URL or head back home.</p>
+
+        <div class="error-actions">
+            <a class="btn-filled" href="/ktools/home">
+                <span class="material-icons-round">home</span>
+                <span data-i18n="homeBtn">Go home</span>
+            </a>
+            <button class="btn-outlined" onclick="history.back()">
+                <span class="material-icons-round">arrow_back</span>
+                <span data-i18n="backBtn">Go back</span>
+            </button>
+        </div>
+
+        <div class="divider"></div>
+        <div class="path-display" id="pathDisplay">—</div>
+    </div>
+
+    <script>
+        const translations = {
+            en: {
+                title: 'Page not found',
+                subtitle: "The page you're looking for doesn't exist or has been moved. Double-check the URL or head back home.",
+                homeBtn: 'Go home',
+                backBtn: 'Go back',
+            },
+            ru: {
+                title: 'Страница не найдена',
+                subtitle: 'Запрашиваемая страница не существует или была перемещена. Проверьте адрес или вернитесь на главную.',
+                homeBtn: 'На главную',
+                backBtn: 'Назад',
+            }
+        };
+
+        const STORAGE_THEME_KEY = 'md3-theme';
+        const STORAGE_LANG_KEY = 'md3-lang';
+
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            themeIcon.textContent = theme === 'dark' ? 'light_mode' : 'dark_mode';
+            localStorage.setItem(STORAGE_THEME_KEY, theme);
+        }
+        applyTheme(localStorage.getItem(STORAGE_THEME_KEY) || 'dark');
+        themeToggle.addEventListener('click', () => {
+            applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+        });
+
+        function applyLang(lang) {
+            document.documentElement.lang = lang;
+            const t = translations[lang] || translations.en;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key]) el.textContent = t[key];
+            });
+        }
+        applyLang(localStorage.getItem(STORAGE_LANG_KEY) || 'en');
+
+        document.getElementById('pathDisplay').textContent = window.location.pathname;
+    </script>
+</body>
+
+</html>

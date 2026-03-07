@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="top-app-bar">
+        <button class="icon-button" onclick="history.back()" aria-label="Back">
+            <span class="material-icons-round">arrow_back</span>
+        </button>
+        <span class="top-app-bar-title" data-i18n="pageTitle">Password generator</span>
+        <div class="top-app-bar-actions">
+            <div class="lang-select-wrapper">
+                <select class="lang-select" id="langSelect" aria-label="Language">
+                    <option value="en">EN</option>
+                    <option value="ru">RU</option>
+                </select>
+                <span class="material-icons-round lang-select-icon">expand_more</span>
+            </div>
+            <button class="icon-button" id="themeToggle" aria-label="Toggle theme">
+                <span class="material-icons-round" id="themeIcon">light_mode</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- PASSWORD DISPLAY -->
+        <div class="password-card">
+            <div class="password-label" data-i18n="generatedLabel">Generated password</div>
+            <div class="password-output" id="passwordOutput">— — —</div>
+
+            <div class="strength-row">
+                <div class="strength-bars">
+                    <div class="strength-bar" id="sb1"></div>
+                    <div class="strength-bar" id="sb2"></div>
+                    <div class="strength-bar" id="sb3"></div>
+                    <div class="strength-bar" id="sb4"></div>
+                </div>
+                <span class="strength-label" id="strengthLabel"></span>
+            </div>
+
+            <div class="password-actions">
+                <button class="btn-filled-tonal" id="refreshBtn">
+                    <span class="material-icons-round">refresh</span>
+                    <span data-i18n="refreshBtn">Refresh</span>
+                </button>
+                <button class="btn-filled" id="copyBtn">
+                    <span class="material-icons-round" id="copyIcon">content_copy</span>
+                    <span id="copyBtnText" data-i18n="copyBtn">Copy</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- LENGTH -->
+        <div class="card">
+            <div class="card-title" data-i18n="lengthLabel">Length</div>
+            <div class="slider-label-row">
+                <span class="slider-label-text" data-i18n="charactersLabel">Characters</span>
+                <span class="slider-value" id="sliderDisplay">16</span>
+            </div>
+            <div class="slider-row">
+                <input type="range" id="lengthRange" min="3" max="127" value="16" aria-label="Length slider">
+                <input type="number" class="length-number-input" id="lengthNumber" min="3" max="127" value="16"
+                    aria-label="Length number">
+            </div>
+        </div>
+
+        <!-- CHARACTER SETS -->
+        <div class="card">
+            <div class="card-title" data-i18n="charsetsLabel">Character sets</div>
+            <div class="checkbox-grid">
+                <label class="checkbox-item">
+                    <input type="checkbox" id="lowercase" checked>
+                    <div class="md3-checkbox"><span class="material-icons-round">check</span></div>
+                    <span class="checkbox-text" data-i18n="lowercaseLabel">Lowercase</span>
+                    <span class="checkbox-badge">a–z</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox" id="uppercase" checked>
+                    <div class="md3-checkbox"><span class="material-icons-round">check</span></div>
+                    <span class="checkbox-text" data-i18n="uppercaseLabel">Uppercase</span>
+                    <span class="checkbox-badge">A–Z</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox" id="numbers" checked>
+                    <div class="md3-checkbox"><span class="material-icons-round">check</span></div>
+                    <span class="checkbox-text" data-i18n="numbersLabel">Numbers</span>
+                    <span class="checkbox-badge">0–9</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox" id="special" checked>
+                    <div class="md3-checkbox"><span class="material-icons-round">check</span></div>
+                    <span class="checkbox-text" data-i18n="specialLabel">Special</span>
+                    <span class="checkbox-badge">!@#…</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- CUSTOM CHARACTERS -->
+        <div class="card">
+            <div class="card-title" data-i18n="customLabel">Custom characters</div>
+            <div class="custom-chars-row">
+                <label class="checkbox-item" style="padding: 0; border-radius: 50%;">
+                    <input type="checkbox" id="customCheck">
+                    <div class="md3-checkbox"><span class="material-icons-round">check</span></div>
+                </label>
+                <input type="text" class="outlined-text-field" id="customCharsInput" placeholder="e.g. €£¥§" disabled
+                    aria-label="Custom characters">
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <span data-i18n="footerText">Built with Material Design 3</span>
+    </footer>
+
+    <div class="snackbar" id="snackbar" role="status" aria-live="polite">
+        <span class="material-icons-round snackbar-icon">check_circle</span>
+        <span id="snackbarText" data-i18n="copiedMsg">Password copied to clipboard!</span>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

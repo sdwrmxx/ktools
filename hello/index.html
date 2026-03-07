@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello, world!</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="/ktools/icon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/ktools/icon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/ktools/icon/favicon-16x16.png">
+    <link rel="manifest" href="/ktools/icon/site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Animated mesh background -->
+    <div class="bg-mesh" aria-hidden="true"></div>
+
+    <!-- Top controls -->
+    <div class="home-button">
+        <a href="/ktools/home" class="icon-button" aria-label="Home">
+            <span class="material-icons-round">home</span>
+        </a>
+    </div>
+    <div class="fab-cluster">
+        <button class="icon-button" id="themeToggle" aria-label="Toggle theme">
+            <span class="material-icons-round" id="themeIcon">light_mode</span>
+        </button>
+    </div>
+
+    <!-- Main card -->
+    <div class="card" role="main">
+        <div class="greeting-eyebrow" id="eyebrow">Hello page</div>
+        <h1 class="greeting-title" id="title" aria-live="polite">
+            <span class="word">Hello,</span>&nbsp;<span class="word">world!</span>
+        </h1>
+
+        <div class="card-divider"></div>
+
+        <div class="actions">
+            <button class="btn-color" id="changeColorButton">
+                <span class="material-icons-round">palette</span>
+                <span id="btnLabel">Change color</span>
+            </button>
+        </div>
+
+        <div style="margin-top: 16px;">
+            <div class="lang-menu-wrapper" id="langMenuWrapper">
+                <button class="lang-trigger" id="langTrigger" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="flag-text" id="langFlag">🌍</span>
+                    <span class="lang-name" id="langName">Language</span>
+                    <span class="material-icons-round">expand_more</span>
+                </button>
+                <div class="lang-menu" id="langMenu" role="listbox" aria-label="Select language">
+                    <div class="lang-item" data-lang="ru" role="option"><span class="flag">🇷🇺</span><span
+                            class="lang-label">Русский</span></div>
+                    <div class="lang-item" data-lang="en" role="option"><span class="flag">🇬🇧</span><span
+                            class="lang-label">English</span></div>
+                    <div class="lang-item" data-lang="uk" role="option"><span class="flag">🇺🇦</span><span
+                            class="lang-label">Українська</span></div>
+                    <div class="lang-item" data-lang="pl" role="option"><span class="flag">🇵🇱</span><span
+                            class="lang-label">Polski</span></div>
+                    <div class="lang-item" data-lang="zh" role="option"><span class="flag">🇨🇳</span><span
+                            class="lang-label">中文</span></div>
+                    <div class="lang-item" data-lang="ko" role="option"><span class="flag">🇰🇷</span><span
+                            class="lang-label">한국어</span></div>
+                    <div class="lang-item" data-lang="ja" role="option"><span class="flag">🇯🇵</span><span
+                            class="lang-label">日本語</span></div>
+                    <div class="lang-item" data-lang="ar" role="option"><span class="flag">🇸🇦</span><span
+                            class="lang-label">العربية</span></div>
+                    <div class="lang-item" data-lang="es" role="option"><span class="flag">🇪🇸</span><span
+                            class="lang-label">Español</span></div>
+                    <div class="lang-item" data-lang="de" role="option"><span class="flag">🇩🇪</span><span
+                            class="lang-label">Deutsch</span></div>
+                    <div class="lang-item" data-lang="fr" role="option"><span class="flag">🇫🇷</span><span
+                            class="lang-label">Français</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
