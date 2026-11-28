@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>About — k</title>
+    <meta name="description" content="A home for small experiments: static pages built by hand.">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#fffbfe" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#141218" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#fffbfe">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <link rel="alternate" hreflang="x-default" href="../about/">
+    <link rel="alternate" hreflang="en" href="../about/?lang=en">
+    <link rel="alternate" hreflang="ru" href="../about/?lang=ru">
+    <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../icon/favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="../icon/apple-touch-icon.png">
+    <link rel="manifest" href="../icon/site.webmanifest">
+    <link rel="stylesheet" href="../shared/css/tokens.css">
+    <link rel="stylesheet" href="../shared/css/base.css">
+    <link rel="stylesheet" href="../shared/css/components.css">
+    <link rel="stylesheet" href="../shared/css/pages.css">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="About — k">
+    <meta property="og:description" content="A home for small experiments: static pages built by hand.">
+    <meta property="og:site_name" content="k">
+    <meta name="twitter:card" content="summary">
+    <script>(function () {var lang = null;try {var s = JSON.parse(localStorage.getItem("k:settings") || "null");if (s && (s.lang === "ru" || s.lang === "en")) lang = s.lang;} catch (e) {}var r = document.documentElement;if (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) r.setAttribute("data-theme", "dark");if (lang) r.setAttribute("lang", lang);})();</script>
+    <script type="module" src="../shared/js/shell.js"></script>
+</head>
+
+<body data-page="about">
+<!-- @noscript -->
+    <a class="md-skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
+    <div class="md-noscript-only" data-k-static="noscript">
+      <ul>
+    <li><a href="../">Home · Главная</a></li>
+    <li><a href="../about/" aria-current="page">About · О сайте</a></li>
+    <li><a href="../projects/">Projects · Проекты</a></li>
+    <li><a href="../contact/">Contact · Контакты</a></li>
+    <li><a href="../pgen/">Password generator</a></li>
+    <li><a href="../uuid/">UUID</a></li>
+    <li><a href="../base64/">Base64</a></li>
+    <li><a href="../binclock/">Binary clock</a></li>
+    <li><a href="../hello/">Hello</a></li>
+    <li><a href="../tokens/">Design tokens</a></li>
+    <li><a href="../settings/">Settings · Настройки</a></li>
+      </ul>
+    </div>
+    <!-- /@noscript -->
+
+<div class="md-page">
+  <main id="main">
+    <div class="md-container">
+      <section class="md-hero">
+        <h1 class="md-hero__title" data-i18n="about.title"></h1>
+        <p class="md-hero__lede" data-i18n="about.lede"></p>
+      </section>
+
+      <section class="md-section">
+        <div class="md-facts">
+          <div class="md-fact">
+            <div class="md-fact__value">0</div>
+            <div class="md-fact__label" data-i18n="about.factDeps"></div>
+          </div>
+          <div class="md-fact">
+            <div class="md-fact__value">3</div>
+            <div class="md-fact__label" data-i18n="about.factThemes"></div>
+          </div>
+          <div class="md-fact">
+            <div class="md-fact__value">8</div>
+            <div class="md-fact__label" data-i18n="about.factSeeds"></div>
+          </div>
+          <div class="md-fact">
+            <div class="md-fact__value">2</div>
+            <div class="md-fact__label" data-i18n="about.factLocales"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="md-section">
+        <div class="md-prose">
+          <div class="md-card md-card--outlined">
+            <h2 class="md-title-large" data-i18n="about.who"></h2>
+            <p data-i18n="about.whoText"></p>
+          </div>
+          <div class="md-card md-card--outlined">
+            <h2 class="md-title-large" data-i18n="about.what"></h2>
+            <p data-i18n="about.whatText"></p>
+          </div>
+          <div class="md-card md-card--outlined">
+            <h2 class="md-title-large" data-i18n="about.why"></h2>
+            <p data-i18n="about.whyText"></p>
+          </div>
+        </div>
+        <div class="md-hero__actions">
+          <a class="md-button md-button--filled" href="../contact/" data-i18n="about.contactCta"></a>
+          <a class="md-button md-button--outlined" href="../projects/" data-i18n="nav.projects"></a>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script type="module">
+  // The "publish code as …" sentence embeds a link; build it with DOM nodes
+  // so the dictionary stays plain text (no HTML injection from JSON).
+  import { onShell } from "../shared/js/boot.js";
+  onShell((K) => {
+    const build = () => {
+      const el = document.querySelector("[data-i18n='about.whoText']");
+      if (!el) return;
+      const link = document.createElement("a");
+      link.href = "https://github.com/sdwrmxx";
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "@sdwrmxx";
+      const [before, after] = K.t("about.whoText").split("{link}");
+      el.replaceChildren(before ?? "", link, after ?? "");
+    };
+    build();
+    document.addEventListener("k:lang", build);
+  });
+</script>
+</body>
+</html>

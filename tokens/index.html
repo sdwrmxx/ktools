@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Token explorer — k</title>
+    <meta name="description" content="Every colour, type and shape value, live.">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#fffbfe" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#141218" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#fffbfe">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <link rel="alternate" hreflang="x-default" href="../tokens/">
+    <link rel="alternate" hreflang="en" href="../tokens/?lang=en">
+    <link rel="alternate" hreflang="ru" href="../tokens/?lang=ru">
+    <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../icon/favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="../icon/apple-touch-icon.png">
+    <link rel="manifest" href="../icon/site.webmanifest">
+    <link rel="stylesheet" href="../shared/css/tokens.css">
+    <link rel="stylesheet" href="../shared/css/base.css">
+    <link rel="stylesheet" href="../shared/css/components.css">
+    <link rel="stylesheet" href="../shared/css/pages.css">
+    <link rel="stylesheet" href="../shared/css/tokens-page.css">
+    <script>(function () {var lang = null;try {var s = JSON.parse(localStorage.getItem("k:settings") || "null");if (s && (s.lang === "ru" || s.lang === "en")) lang = s.lang;} catch (e) {}var r = document.documentElement;if (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) r.setAttribute("data-theme", "dark");if (lang) r.setAttribute("lang", lang);})();</script>
+    <script type="module" src="../shared/js/shell.js"></script>
+    <script type="module" src="tokens.js"></script>
+</head>
+
+<body data-page="tokens">
+<!-- @noscript -->
+    <a class="md-skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
+    <div class="md-noscript-only" data-k-static="noscript">
+      <ul>
+    <li><a href="../">Home · Главная</a></li>
+    <li><a href="../about/">About · О сайте</a></li>
+    <li><a href="../projects/">Projects · Проекты</a></li>
+    <li><a href="../contact/">Contact · Контакты</a></li>
+    <li><a href="../pgen/">Password generator</a></li>
+    <li><a href="../uuid/">UUID</a></li>
+    <li><a href="../base64/">Base64</a></li>
+    <li><a href="../binclock/">Binary clock</a></li>
+    <li><a href="../hello/">Hello</a></li>
+    <li><a href="../tokens/" aria-current="page">Design tokens</a></li>
+    <li><a href="../settings/">Settings · Настройки</a></li>
+      </ul>
+    </div>
+    <!-- /@noscript -->
+
+<div class="md-page">
+  <main id="main">
+    <div class="md-container">
+      <section class="md-hero" style="padding-bottom:8px">
+        <h1 class="md-hero__title" data-i18n="tokens.title"></h1>
+        <p class="md-hero__lede" data-i18n="tokens.lede"></p>
+        <p class="md-body-small" data-i18n="tokens.copyHint"
+          style="color:var(--md-sys-color-on-surface-variant);margin-top:8px"></p>
+        <div class="md-hero__actions">
+          <button type="button" class="md-button md-button--tonal" id="tokens-settings"
+            data-i18n="nav.settings"></button>
+        </div>
+      </section>
+
+      <section class="md-token-section">
+        <h2><span data-i18n="tokens.colors"></span></h2>
+        <p data-i18n="tokens.colorsDesc"></p>
+        <div class="md-swatch-grid" id="tokens-colors"></div>
+      </section>
+
+      <section class="md-token-section">
+        <h2><span data-i18n="tokens.palette"></span></h2>
+        <p data-i18n="tokens.paletteDesc"></p>
+        <div id="tokens-palette" class="md-stack"></div>
+      </section>
+
+      <section class="md-token-section">
+        <h2><span data-i18n="tokens.type"></span></h2>
+        <p data-i18n="tokens.typeDesc"></p>
+        <div id="tokens-type"></div>
+      </section>
+
+      <section class="md-token-section">
+        <h2><span data-i18n="tokens.shape"></span></h2>
+        <div id="tokens-shape" class="md-shape-row"></div>
+      </section>
+
+      <section class="md-token-section">
+        <h2><span data-i18n="tokens.types"></span></h2>
+        <p data-i18n="tokens.typesDesc"></p>
+        <div id="tokens-elevation" class="md-elevation-grid"></div>
+      </section>
+
+      <section class="md-token-section">
+        <h2><span data-i18n="tokens.motion"></span></h2>
+        <p data-i18n="tokens.motionDesc"></p>
+        <div id="tokens-motion" class="md-stack"></div>
+      </section>
+
+      <section class="md-token-section">
+        <h2><span data-i18n="tokens.state"></span></h2>
+        <p data-i18n="tokens.stateDesc"></p>
+        <div id="tokens-state" class="md-preview-grid"></div>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,162 @@
+[
+  {
+    "id": "home",
+    "path": "",
+    "title_key": "home.title",
+    "desc_key": "home.subtitle",
+    "title": "k",
+    "description": "Small experiments, tools and pages.",
+    "og": true,
+    "module_scripts": [
+      "shared/js/shell.js"
+    ]
+  },
+  {
+    "id": "404",
+    "path": "",
+    "title_key": "error.title",
+    "desc_key": "error.subtitle",
+    "title": "404 — Page not found",
+    "description": "The page you are looking for does not exist.",
+    "module_scripts": [
+      "shared/js/shell.js"
+    ]
+  },
+  {
+    "id": "about",
+    "path": "about/",
+    "title_key": "about.title",
+    "desc_key": "about.lede",
+    "title": "About — k",
+    "description": "A home for small experiments: static pages built by hand.",
+    "og": true,
+    "module_scripts": [
+      "shared/js/shell.js"
+    ]
+  },
+  {
+    "id": "projects",
+    "path": "projects/",
+    "title_key": "projects.title",
+    "desc_key": "projects.lede",
+    "title": "Experiments and tools — k",
+    "description": "Everything on this site, in one place.",
+    "og": true,
+    "module_scripts": [
+      "shared/js/shell.js"
+    ]
+  },
+  {
+    "id": "contact",
+    "path": "contact/",
+    "title_key": "contact.title",
+    "desc_key": "contact.lede",
+    "title": "Contact — k",
+    "description": "Ways to get in touch.",
+    "og": true,
+    "module_scripts": [
+      "shared/js/shell.js",
+      "contact.js"
+    ]
+  },
+  {
+    "id": "tokens",
+    "path": "tokens/",
+    "title_key": "tokens.title",
+    "desc_key": "tokens.lede",
+    "title": "Token explorer — k",
+    "description": "Every colour, type and shape value, live.",
+    "extra_css": "tokens-page.css",
+    "module_scripts": [
+      "shared/js/shell.js",
+      "tokens.js"
+    ]
+  },
+  {
+    "id": "playground",
+    "path": "playground/",
+    "title_key": "projects.playgroundTitle",
+    "desc_key": "projects.playgroundDesc",
+    "title": "Theme playground — k",
+    "description": "Try accent colours and themes live.",
+    "module_scripts": [
+      "shared/js/shell.js",
+      "playground.js"
+    ]
+  },
+  {
+    "id": "settings",
+    "path": "settings/",
+    "title_key": "settings.title",
+    "desc_key": "settings.appearance",
+    "title": "Settings — k",
+    "description": "Theme, accent colour and language for every page.",
+    "module_scripts": [
+      "shared/js/shell.js",
+      "settings.js"
+    ]
+  },
+  {
+    "id": "pgen",
+    "path": "pgen/",
+    "title_key": "pgen.title",
+    "desc_key": "projects.pgenDesc",
+    "title": "Password generator — k",
+    "description": "Generate strong passwords in your browser.",
+    "og": true,
+    "module_scripts": [
+      "shared/js/shell.js",
+      "pgen.js"
+    ]
+  },
+  {
+    "id": "uuid",
+    "path": "uuid/",
+    "title_key": "uuid.title",
+    "desc_key": "projects.uuidDesc",
+    "title": "UUID v4 generator — k",
+    "description": "Generate and validate random UUIDs.",
+    "og": true,
+    "module_scripts": [
+      "shared/js/shell.js",
+      "uuid.js"
+    ]
+  },
+  {
+    "id": "base64",
+    "path": "base64/",
+    "title_key": "base64.title",
+    "desc_key": "base64.desc",
+    "title": "Base64 tool — k",
+    "description": "Encode text or files to Base64 and back.",
+    "og": true,
+    "module_scripts": [
+      "shared/js/shell.js",
+      "base64.js"
+    ]
+  },
+  {
+    "id": "binclock",
+    "path": "binclock/",
+    "title_key": "binclock.title",
+    "desc_key": "binclock.desc",
+    "title": "Binary clock — k",
+    "description": "Read the time in binary.",
+    "module_scripts": [
+      "shared/js/shell.js",
+      "binclock.js"
+    ]
+  },
+  {
+    "id": "hello",
+    "path": "hello/",
+    "title_key": "hello.title",
+    "desc_key": "home.helloDesc",
+    "title": "Hello page — k",
+    "description": "A greeting in eleven languages.",
+    "module_scripts": [
+      "shared/js/shell.js",
+      "hello.js"
+    ]
+  }
+]

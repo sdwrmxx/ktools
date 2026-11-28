@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact — k</title>
+    <meta name="description" content="Ways to get in touch.">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#fffbfe" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#141218" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#fffbfe">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <link rel="alternate" hreflang="x-default" href="../contact/">
+    <link rel="alternate" hreflang="en" href="../contact/?lang=en">
+    <link rel="alternate" hreflang="ru" href="../contact/?lang=ru">
+    <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../icon/favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="../icon/apple-touch-icon.png">
+    <link rel="manifest" href="../icon/site.webmanifest">
+    <link rel="stylesheet" href="../shared/css/tokens.css">
+    <link rel="stylesheet" href="../shared/css/base.css">
+    <link rel="stylesheet" href="../shared/css/components.css">
+    <link rel="stylesheet" href="../shared/css/pages.css">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Contact — k">
+    <meta property="og:description" content="Ways to get in touch.">
+    <meta property="og:site_name" content="k">
+    <meta name="twitter:card" content="summary">
+    <script>(function () {var lang = null;try {var s = JSON.parse(localStorage.getItem("k:settings") || "null");if (s && (s.lang === "ru" || s.lang === "en")) lang = s.lang;} catch (e) {}var r = document.documentElement;if (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) r.setAttribute("data-theme", "dark");if (lang) r.setAttribute("lang", lang);})();</script>
+    <script type="module" src="../shared/js/shell.js"></script>
+    <script type="module" src="contact.js"></script>
+</head>
+
+<body data-page="contact">
+<!-- @noscript -->
+    <a class="md-skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
+    <div class="md-noscript-only" data-k-static="noscript">
+      <ul>
+    <li><a href="../">Home · Главная</a></li>
+    <li><a href="../about/">About · О сайте</a></li>
+    <li><a href="../projects/">Projects · Проекты</a></li>
+    <li><a href="../contact/" aria-current="page">Contact · Контакты</a></li>
+    <li><a href="../pgen/">Password generator</a></li>
+    <li><a href="../uuid/">UUID</a></li>
+    <li><a href="../base64/">Base64</a></li>
+    <li><a href="../binclock/">Binary clock</a></li>
+    <li><a href="../hello/">Hello</a></li>
+    <li><a href="../tokens/">Design tokens</a></li>
+    <li><a href="../settings/">Settings · Настройки</a></li>
+      </ul>
+    </div>
+    <!-- /@noscript -->
+
+<div class="md-page">
+  <main id="main">
+    <div class="md-container">
+      <section class="md-hero">
+        <h1 class="md-hero__title" data-i18n="contact.title"></h1>
+        <p class="md-hero__lede" data-i18n="contact.lede"></p>
+      </section>
+
+      <div class="md-tool md-tool--split" style="padding-top:0">
+        <div class="md-stack" style="gap:16px">
+          <a class="md-card md-card--filled md-card--interactive md-card--link"
+             href="https://github.com/sdwrmxx" target="_blank" rel="noopener noreferrer">
+            <span class="md-card__icon"><svg aria-hidden="true"><use href="../shared/icons.svg#i-code"/></svg></span>
+            <span class="md-title-medium" data-i18n="contact.github"></span>
+            <span class="md-card__subtitle md-body-medium">github.com/sdwrmxx</span>
+          </a>
+          <a class="md-card md-card--outlined md-card--interactive md-card--link" href="../">
+            <span class="md-card__icon"><svg aria-hidden="true"><use href="../shared/icons.svg#i-home"/></svg></span>
+            <span class="md-title-medium" data-i18n="contact.website"></span>
+            <span class="md-card__subtitle md-body-medium">k</span>
+          </a>
+        </div>
+
+        <form class="md-panel" id="contact-form" novalidate>
+          <p class="md-panel__title" data-i18n="contact.formTitle"></p>
+          <input type="hidden" name="lang" id="contact-lang" value="en">
+          <label class="md-field">
+            <span class="md-field__label" data-i18n="contact.name"></span>
+            <input class="md-field__input" name="name" id="contact-name" autocomplete="name" required>
+          </label>
+          <label class="md-field">
+            <span class="md-field__label" data-i18n="contact.email"></span>
+            <input class="md-field__input" name="email" id="contact-email" type="email"
+              autocomplete="email" inputmode="email" required>
+          </label>
+          <label class="md-field">
+            <span class="md-field__label" data-i18n="contact.message"></span>
+            <textarea class="md-field__input" name="message" id="contact-message" rows="6" required></textarea>
+          </label>
+          <p class="md-body-small" style="color:var(--md-sys-color-on-surface-variant)"
+             data-i18n="contact.hint"></p>
+          <p class="md-body-small" id="contact-error" role="alert" hidden
+             style="color:var(--md-sys-color-error)"></p>
+          <div class="md-inline">
+            <button class="md-button md-button--filled" type="submit">
+              <svg class="md-button__icon" aria-hidden="true"><use href="../shared/icons.svg#i-mail"/></svg>
+              <span data-i18n="contact.send"></span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

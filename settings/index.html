@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Settings — k</title>
+    <meta name="description" content="Theme, accent colour and language for every page.">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#fffbfe" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#141218" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#fffbfe">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <link rel="alternate" hreflang="x-default" href="../settings/">
+    <link rel="alternate" hreflang="en" href="../settings/?lang=en">
+    <link rel="alternate" hreflang="ru" href="../settings/?lang=ru">
+    <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../icon/favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="../icon/apple-touch-icon.png">
+    <link rel="manifest" href="../icon/site.webmanifest">
+    <link rel="stylesheet" href="../shared/css/tokens.css">
+    <link rel="stylesheet" href="../shared/css/base.css">
+    <link rel="stylesheet" href="../shared/css/components.css">
+    <link rel="stylesheet" href="../shared/css/pages.css">
+    <script>(function () {var lang = null;try {var s = JSON.parse(localStorage.getItem("k:settings") || "null");if (s && (s.lang === "ru" || s.lang === "en")) lang = s.lang;} catch (e) {}var r = document.documentElement;if (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) r.setAttribute("data-theme", "dark");if (lang) r.setAttribute("lang", lang);})();</script>
+    <script type="module" src="../shared/js/shell.js"></script>
+    <script type="module" src="settings.js"></script>
+</head>
+
+<body data-page="settings">
+<!-- @noscript -->
+    <a class="md-skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
+    <div class="md-noscript-only" data-k-static="noscript">
+      <ul>
+    <li><a href="../">Home · Главная</a></li>
+    <li><a href="../about/">About · О сайте</a></li>
+    <li><a href="../projects/">Projects · Проекты</a></li>
+    <li><a href="../contact/">Contact · Контакты</a></li>
+    <li><a href="../pgen/">Password generator</a></li>
+    <li><a href="../uuid/">UUID</a></li>
+    <li><a href="../base64/">Base64</a></li>
+    <li><a href="../binclock/">Binary clock</a></li>
+    <li><a href="../hello/">Hello</a></li>
+    <li><a href="../tokens/">Design tokens</a></li>
+    <li><a href="../settings/" aria-current="page">Settings · Настройки</a></li>
+      </ul>
+    </div>
+    <!-- /@noscript -->
+
+<div class="md-page">
+  <main id="main">
+    <div class="md-container">
+      <section class="md-hero" style="padding-bottom:8px">
+        <h1 class="md-hero__title" data-i18n="settings.title"></h1>
+        <p class="md-hero__lede" data-i18n="settings.applied"></p>
+      </section>
+
+      <div class="md-tool" style="padding-top:8px;max-width:820px">
+        <section class="md-panel" aria-labelledby="set-theme">
+          <h2 class="md-panel__title" id="set-theme" data-i18n="settings.theme"></h2>
+          <div class="md-segment-group" role="radiogroup" id="set-theme-group"
+            data-i18n-attr="aria-label:settings.theme">
+            <label class="md-segment"><input type="radio" name="set-theme" value="system"
+                class="md-visually-hidden"><span data-i18n="shell.theme.system"></span></label>
+            <label class="md-segment"><input type="radio" name="set-theme" value="light"
+                class="md-visually-hidden"><span data-i18n="shell.theme.light"></span></label>
+            <label class="md-segment"><input type="radio" name="set-theme" value="dark"
+                class="md-visually-hidden"><span data-i18n="shell.theme.dark"></span></label>
+          </div>
+          <p class="md-body-small" style="color:var(--md-sys-color-on-surface-variant)">
+            <span data-i18n="settings.themeSaved"></span>
+          </p>
+        </section>
+
+        <section class="md-panel" aria-labelledby="set-seed">
+          <h2 class="md-panel__title" id="set-seed" data-i18n="settings.seed"></h2>
+          <div class="md-seed-row" id="set-presets"></div>
+          <label class="md-field" style="max-width:220px">
+            <span class="md-field__label" data-i18n="settings.seedCustom"></span>
+            <input type="color" class="md-field__input md-field__input--color" id="set-seed-input"
+              value="#6750a4">
+          </label>
+          <p class="md-body-small md-mono" id="set-hex" style="color:var(--md-sys-color-on-surface-variant)"></p>
+        </section>
+
+        <section class="md-panel" aria-labelledby="set-lang">
+          <h2 class="md-panel__title" id="set-lang" data-i18n="settings.language"></h2>
+          <label class="md-field" style="max-width:320px">
+            <span class="md-field__label" data-i18n="settings.langHint"></span>
+            <select class="md-select" id="set-lang-select">
+              <option value="en">English</option>
+              <option value="ru">Русский</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="md-panel" aria-labelledby="set-version">
+          <h2 class="md-panel__title" id="set-version" data-i18n="settings.version"></h2>
+          <div class="md-stack" style="gap:8px">
+            <div class="md-card md-card--filled" style="padding:12px 16px;flex-direction:row;align-items:center;gap:10px">
+              <svg aria-hidden="true" style="width:20px;height:20px;fill:var(--md-sys-color-primary)"><use href="../shared/icons.svg#i-check"/></svg>
+              <span class="md-body-medium" data-i18n="settings.versionMd3"></span>
+            </div>
+          </div>
+          <p class="md-body-small" style="color:var(--md-sys-color-on-surface-variant)"
+            data-i18n="settings.classicHint"></p>
+          <div class="md-inline">
+            <a class="md-button md-button--outlined" id="set-classic" href="../"
+              data-i18n="settings.backToClassic"></a>
+          </div>
+        </section>
+
+        <section class="md-panel" aria-labelledby="set-data">
+          <h2 class="md-panel__title" id="set-data" data-i18n="settings.data"></h2>
+          <div class="md-inline">
+            <button type="button" class="md-button md-button--text" id="set-export"
+              data-i18n="settings.export"></button>
+            <label class="md-button md-button--text" style="cursor:pointer">
+              <span data-i18n="settings.import"></span>
+              <input type="file" accept="application/json,.json" class="md-visually-hidden" id="set-import">
+            </label>
+            <button type="button" class="md-button md-button--text" id="set-reset"
+              data-i18n="settings.reset"></button>
+          </div>
+          <p class="md-body-small" id="set-storage" hidden data-i18n="settings.storageOff"
+            style="color:var(--md-sys-color-error)"></p>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

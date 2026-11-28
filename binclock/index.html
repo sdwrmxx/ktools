@@ -1,93 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Binary clock</title>
-    <link rel="apple-touch-icon" sizes="180x180" href="/ktools/icon/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/ktools/icon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/ktools/icon/favicon-16x16.png">
-    <link rel="manifest" href="/ktools/icon/site.webmanifest">
-    <link rel="stylesheet" href="style.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Binary clock — k</title>
+    <meta name="description" content="Read the time in binary.">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#fffbfe" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#141218" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#fffbfe">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <link rel="alternate" hreflang="x-default" href="../binclock/">
+    <link rel="alternate" hreflang="en" href="../binclock/?lang=en">
+    <link rel="alternate" hreflang="ru" href="../binclock/?lang=ru">
+    <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../icon/favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="../icon/apple-touch-icon.png">
+    <link rel="manifest" href="../icon/site.webmanifest">
+    <link rel="stylesheet" href="../shared/css/tokens.css">
+    <link rel="stylesheet" href="../shared/css/base.css">
+    <link rel="stylesheet" href="../shared/css/components.css">
+    <link rel="stylesheet" href="../shared/css/pages.css">
+    <script>(function () {var lang = null;try {var s = JSON.parse(localStorage.getItem("k:settings") || "null");if (s && (s.lang === "ru" || s.lang === "en")) lang = s.lang;} catch (e) {}var r = document.documentElement;if (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) r.setAttribute("data-theme", "dark");if (lang) r.setAttribute("lang", lang);})();</script>
+    <script type="module" src="../shared/js/shell.js"></script>
+    <script type="module" src="binclock.js"></script>
 </head>
 
-<body>
-    <p class=title>Binary Clock</p>
-    <div class=banner>
-        <div class=time>
-            <div class=container>
-                <div class=bit part=1 dat-id=1></div>
-                <div class=bit part=1 dat-id=2></div>
-                <div class=bit part=1 dat-id=3></div>
-                <div class=bit part=1 dat-id=4></div>
-
-                <div class=bit part=2 dat-id=1></div>
-                <div class=bit part=2 dat-id=2></div>
-                <div class=bit part=2 dat-id=3></div>
-                <div class=bit part=2 dat-id=4></div>
-            </div>
-            <div class=container>
-                <div class=bit part=1 dat-id=1></div>
-                <div class=bit part=1 dat-id=2></div>
-                <div class=bit part=1 dat-id=3></div>
-                <div class=bit part=1 dat-id=4></div>
-
-                <div class=bit part=2 dat-id=1></div>
-                <div class=bit part=2 dat-id=2></div>
-                <div class=bit part=2 dat-id=3></div>
-                <div class=bit part=2 dat-id=4></div>
-            </div>
-            <div class=container>
-                <div class=bit part=1 dat-id=1></div>
-                <div class=bit part=1 dat-id=2></div>
-                <div class=bit part=1 dat-id=3></div>
-                <div class=bit part=1 dat-id=4></div>
-
-                <div class=bit part=2 dat-id=1></div>
-                <div class=bit part=2 dat-id=2></div>
-                <div class=bit part=2 dat-id=3></div>
-                <div class=bit part=2 dat-id=4></div>
-            </div>
-        </div>
-
-        <div class=date>
-            <div class=container>
-                <div class=bit part=1 dat-id=1></div>
-                <div class=bit part=1 dat-id=2></div>
-                <div class=bit part=1 dat-id=3></div>
-                <div class=bit part=1 dat-id=4></div>
-
-                <div class=bit part=2 dat-id=1></div>
-                <div class=bit part=2 dat-id=2></div>
-                <div class=bit part=2 dat-id=3></div>
-                <div class=bit part=2 dat-id=4></div>
-            </div>
-            <div class=container>
-                <div class=bit part=1 dat-id=1></div>
-                <div class=bit part=1 dat-id=2></div>
-                <div class=bit part=1 dat-id=3></div>
-                <div class=bit part=1 dat-id=4></div>
-
-                <div class=bit part=2 dat-id=1></div>
-                <div class=bit part=2 dat-id=2></div>
-                <div class=bit part=2 dat-id=3></div>
-                <div class=bit part=2 dat-id=4></div>
-            </div>
-            <div class=container>
-                <div class=bit part=1 dat-id=1></div>
-                <div class=bit part=1 dat-id=2></div>
-                <div class=bit part=1 dat-id=3></div>
-                <div class=bit part=1 dat-id=4></div>
-
-                <div class=bit part=2 dat-id=1></div>
-                <div class=bit part=2 dat-id=2></div>
-                <div class=bit part=2 dat-id=3></div>
-                <div class=bit part=2 dat-id=4></div>
-            </div>
-        </div>
+<body data-page="binclock">
+<!-- @noscript -->
+    <a class="md-skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
+    <div class="md-noscript-only" data-k-static="noscript">
+      <ul>
+    <li><a href="../">Home · Главная</a></li>
+    <li><a href="../about/">About · О сайте</a></li>
+    <li><a href="../projects/">Projects · Проекты</a></li>
+    <li><a href="../contact/">Contact · Контакты</a></li>
+    <li><a href="../pgen/">Password generator</a></li>
+    <li><a href="../uuid/">UUID</a></li>
+    <li><a href="../base64/">Base64</a></li>
+    <li><a href="../binclock/" aria-current="page">Binary clock</a></li>
+    <li><a href="../hello/">Hello</a></li>
+    <li><a href="../tokens/">Design tokens</a></li>
+    <li><a href="../settings/">Settings · Настройки</a></li>
+      </ul>
     </div>
-    <script src="script.js"></script>
-</body>
+    <!-- /@noscript -->
 
+<div class="md-page">
+  <main id="main">
+    <div class="md-container">
+      <section class="md-hero" style="padding-bottom:8px">
+        <h1 class="md-hero__title" data-i18n="binclock.title"></h1>
+        <p class="md-hero__lede" data-i18n="binclock.desc"></p>
+      </section>
+
+      <section class="md-section">
+        <div class="md-panel" style="gap:24px">
+          <div class="md-bclock" role="img" id="bclock" data-i18n-aria="binclock.time" aria-label="Time">
+            <div class="md-bclock__reading" aria-hidden="true" id="bclock-reading">--:--:--</div>
+            <div class="md-bclock__digits" aria-hidden="true" id="bclock-digits"></div>
+          </div>
+
+          <div class="md-inline" style="justify-content:center">
+            <label class="md-check"><input type="checkbox" id="bclock-bits" checked>
+              <span data-i18n="binclock.toggleBits"></span></label>
+            <button type="button" class="md-button md-button--text md-js-only" id="bclock-toggle"
+              aria-pressed="false"><span data-i18n="binclock.paused"></span></button>
+          </div>
+
+          <div id="bclock-date" class="md-bclock__label" style="text-align:center" aria-live="off"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<noscript>
+  <p style="text-align:center;padding:24px">The clock needs JavaScript.</p>
+</noscript>
+</body>
 </html>

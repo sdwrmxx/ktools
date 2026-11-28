@@ -1,0 +1,7 @@
+# Generated while running the tools; never part of the site.
+__pycache__/
+*.pyc
+
+# Pre-patch copies written by inject_banner.py, used by `--remove` when the
+# classic pages are not in version control. Here they are, so it is not committed.
+tools/backup/

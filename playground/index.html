@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Theme playground — k</title>
+    <meta name="description" content="Try accent colours and themes live.">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#fffbfe" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#141218" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#fffbfe">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <link rel="alternate" hreflang="x-default" href="../playground/">
+    <link rel="alternate" hreflang="en" href="../playground/?lang=en">
+    <link rel="alternate" hreflang="ru" href="../playground/?lang=ru">
+    <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../icon/favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="../icon/apple-touch-icon.png">
+    <link rel="manifest" href="../icon/site.webmanifest">
+    <link rel="stylesheet" href="../shared/css/tokens.css">
+    <link rel="stylesheet" href="../shared/css/base.css">
+    <link rel="stylesheet" href="../shared/css/components.css">
+    <link rel="stylesheet" href="../shared/css/pages.css">
+    <script>(function () {var lang = null;try {var s = JSON.parse(localStorage.getItem("k:settings") || "null");if (s && (s.lang === "ru" || s.lang === "en")) lang = s.lang;} catch (e) {}var r = document.documentElement;if (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) r.setAttribute("data-theme", "dark");if (lang) r.setAttribute("lang", lang);})();</script>
+    <script type="module" src="../shared/js/shell.js"></script>
+    <script type="module" src="playground.js"></script>
+</head>
+
+<body data-page="playground">
+<!-- @noscript -->
+    <a class="md-skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
+    <div class="md-noscript-only" data-k-static="noscript">
+      <ul>
+    <li><a href="../">Home · Главная</a></li>
+    <li><a href="../about/">About · О сайте</a></li>
+    <li><a href="../projects/">Projects · Проекты</a></li>
+    <li><a href="../contact/">Contact · Контакты</a></li>
+    <li><a href="../pgen/">Password generator</a></li>
+    <li><a href="../uuid/">UUID</a></li>
+    <li><a href="../base64/">Base64</a></li>
+    <li><a href="../binclock/">Binary clock</a></li>
+    <li><a href="../hello/">Hello</a></li>
+    <li><a href="../tokens/">Design tokens</a></li>
+    <li><a href="../settings/">Settings · Настройки</a></li>
+      </ul>
+    </div>
+    <!-- /@noscript -->
+
+<div class="md-page">
+  <main id="main">
+    <div class="md-container">
+      <section class="md-hero" style="padding-bottom:8px">
+        <h1 class="md-hero__title" data-i18n="projects.playgroundTitle"></h1>
+        <p class="md-hero__lede" data-i18n="projects.playgroundDesc"></p>
+      </section>
+
+      <div class="md-tool md-tool--split" style="padding-top:8px">
+        <section class="md-stack">
+          <div class="md-card md-card--outlined md-live-card">
+            <div class="md-inline" style="justify-content:space-between">
+              <span class="md-title-medium">Live components</span>
+              <span class="md-accent-chip" id="pg-chip"></span>
+            </div>
+
+            <div class="md-inline">
+              <button type="button" class="md-button md-button--filled">Filled</button>
+              <button type="button" class="md-button md-button--tonal">Tonal</button>
+              <button type="button" class="md-button md-button--outlined">Outlined</button>
+              <button type="button" class="md-button md-button--text">Text</button>
+            </div>
+
+            <div class="md-inline">
+              <button type="button" class="md-chip" aria-pressed="true">Chip</button>
+              <button type="button" class="md-chip" aria-pressed="false">Chip</button>
+              <label class="md-switch" style="display:inline-flex">
+                <input type="checkbox" checked>
+                <span class="md-switch__track" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <label class="md-field">
+              <span class="md-field__label">Text field</span>
+              <input class="md-field__input" value="Ink on surface" readonly>
+            </label>
+
+            <div class="md-preview-grid">
+              <div class="md-fact">
+                <div class="md-fact__value">42</div>
+                <div class="md-fact__label">primary</div>
+              </div>
+              <div class="md-card md-card--filled" style="padding:12px">
+                <span class="md-body-medium">surface-container-highest</span>
+              </div>
+            </div>
+
+            <div class="md-meter" data-level="3">
+              <span class="md-meter__track" aria-hidden="true">
+                <span class="md-meter__seg"></span><span class="md-meter__seg"></span>
+                <span class="md-meter__seg"></span><span class="md-meter__seg"></span>
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <section class="md-panel" aria-labelledby="pg-controls">
+          <h2 class="md-panel__title" id="pg-controls" data-i18n="settings.appearance"></h2>
+
+          <label class="md-field">
+            <span class="md-field__label" data-i18n="settings.seedCustom"></span>
+            <input type="color" class="md-field__input md-field__input--color" id="pg-seed" value="#6750a4">
+          </label>
+
+          <div class="md-seed-row" id="pg-presets"></div>
+
+          <div class="md-segment-group" role="radiogroup" id="pg-theme"
+            data-i18n-attr="aria-label:settings.theme">
+            <label class="md-segment"><input type="radio" name="pg-theme" value="system" class="md-visually-hidden"
+                checked><span data-i18n="shell.theme.system"></span></label>
+            <label class="md-segment"><input type="radio" name="pg-theme" value="light" class="md-visually-hidden"
+                ><span data-i18n="shell.theme.light"></span></label>
+            <label class="md-segment"><input type="radio" name="pg-theme" value="dark" class="md-visually-hidden"
+                ><span data-i18n="shell.theme.dark"></span></label>
+          </div>
+
+          <p class="md-body-small" style="color:var(--md-sys-color-on-surface-variant)">
+            <code class="md-mono" id="pg-hex"></code>
+          </p>
+
+          <div class="md-inline">
+            <button type="button" class="md-button md-button--filled" id="pg-open"
+              data-i18n="nav.settings"></button>
+            <button type="button" class="md-button md-button--text" id="pg-reset"
+              data-i18n="settings.reset"></button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

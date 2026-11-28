@@ -1,136 +1,147 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Password Generator</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap"
-        rel="stylesheet">
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Password generator — k</title>
+    <meta name="description" content="Generate strong passwords in your browser.">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#fffbfe" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#141218" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#fffbfe">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <link rel="alternate" hreflang="x-default" href="../pgen/">
+    <link rel="alternate" hreflang="en" href="../pgen/?lang=en">
+    <link rel="alternate" hreflang="ru" href="../pgen/?lang=ru">
+    <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../icon/favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="../icon/apple-touch-icon.png">
+    <link rel="manifest" href="../icon/site.webmanifest">
+    <link rel="stylesheet" href="../shared/css/tokens.css">
+    <link rel="stylesheet" href="../shared/css/base.css">
+    <link rel="stylesheet" href="../shared/css/components.css">
+    <link rel="stylesheet" href="../shared/css/pages.css">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Password generator — k">
+    <meta property="og:description" content="Generate strong passwords in your browser.">
+    <meta property="og:site_name" content="k">
+    <meta name="twitter:card" content="summary">
+    <script>(function () {var lang = null;try {var s = JSON.parse(localStorage.getItem("k:settings") || "null");if (s && (s.lang === "ru" || s.lang === "en")) lang = s.lang;} catch (e) {}var r = document.documentElement;if (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) r.setAttribute("data-theme", "dark");if (lang) r.setAttribute("lang", lang);})();</script>
+    <script type="module" src="../shared/js/shell.js"></script>
+    <script type="module" src="pgen.js"></script>
 </head>
 
-<body>
-
-    <header class="top-app-bar">
-        <button class="icon-button" onclick="history.back()" aria-label="Back">
-            <span class="material-icons-round">arrow_back</span>
-        </button>
-        <span class="top-app-bar-title" data-i18n="pageTitle">Password generator</span>
-        <div class="top-app-bar-actions">
-            <div class="lang-select-wrapper">
-                <select class="lang-select" id="langSelect" aria-label="Language">
-                    <option value="en">EN</option>
-                    <option value="ru">RU</option>
-                </select>
-                <span class="material-icons-round lang-select-icon">expand_more</span>
-            </div>
-            <button class="icon-button" id="themeToggle" aria-label="Toggle theme">
-                <span class="material-icons-round" id="themeIcon">light_mode</span>
-            </button>
-        </div>
-    </header>
-
-    <main>
-        <!-- PASSWORD DISPLAY -->
-        <div class="password-card">
-            <div class="password-label" data-i18n="generatedLabel">Generated password</div>
-            <div class="password-output" id="passwordOutput">— — —</div>
-
-            <div class="strength-row">
-                <div class="strength-bars">
-                    <div class="strength-bar" id="sb1"></div>
-                    <div class="strength-bar" id="sb2"></div>
-                    <div class="strength-bar" id="sb3"></div>
-                    <div class="strength-bar" id="sb4"></div>
-                </div>
-                <span class="strength-label" id="strengthLabel"></span>
-            </div>
-
-            <div class="password-actions">
-                <button class="btn-filled-tonal" id="refreshBtn">
-                    <span class="material-icons-round">refresh</span>
-                    <span data-i18n="refreshBtn">Refresh</span>
-                </button>
-                <button class="btn-filled" id="copyBtn">
-                    <span class="material-icons-round" id="copyIcon">content_copy</span>
-                    <span id="copyBtnText" data-i18n="copyBtn">Copy</span>
-                </button>
-            </div>
-        </div>
-
-        <!-- LENGTH -->
-        <div class="card">
-            <div class="card-title" data-i18n="lengthLabel">Length</div>
-            <div class="slider-label-row">
-                <span class="slider-label-text" data-i18n="charactersLabel">Characters</span>
-                <span class="slider-value" id="sliderDisplay">16</span>
-            </div>
-            <div class="slider-row">
-                <input type="range" id="lengthRange" min="3" max="127" value="16" aria-label="Length slider">
-                <input type="number" class="length-number-input" id="lengthNumber" min="3" max="127" value="16"
-                    aria-label="Length number">
-            </div>
-        </div>
-
-        <!-- CHARACTER SETS -->
-        <div class="card">
-            <div class="card-title" data-i18n="charsetsLabel">Character sets</div>
-            <div class="checkbox-grid">
-                <label class="checkbox-item">
-                    <input type="checkbox" id="lowercase" checked>
-                    <div class="md3-checkbox"><span class="material-icons-round">check</span></div>
-                    <span class="checkbox-text" data-i18n="lowercaseLabel">Lowercase</span>
-                    <span class="checkbox-badge">a–z</span>
-                </label>
-                <label class="checkbox-item">
-                    <input type="checkbox" id="uppercase" checked>
-                    <div class="md3-checkbox"><span class="material-icons-round">check</span></div>
-                    <span class="checkbox-text" data-i18n="uppercaseLabel">Uppercase</span>
-                    <span class="checkbox-badge">A–Z</span>
-                </label>
-                <label class="checkbox-item">
-                    <input type="checkbox" id="numbers" checked>
-                    <div class="md3-checkbox"><span class="material-icons-round">check</span></div>
-                    <span class="checkbox-text" data-i18n="numbersLabel">Numbers</span>
-                    <span class="checkbox-badge">0–9</span>
-                </label>
-                <label class="checkbox-item">
-                    <input type="checkbox" id="special" checked>
-                    <div class="md3-checkbox"><span class="material-icons-round">check</span></div>
-                    <span class="checkbox-text" data-i18n="specialLabel">Special</span>
-                    <span class="checkbox-badge">!@#…</span>
-                </label>
-            </div>
-        </div>
-
-        <!-- CUSTOM CHARACTERS -->
-        <div class="card">
-            <div class="card-title" data-i18n="customLabel">Custom characters</div>
-            <div class="custom-chars-row">
-                <label class="checkbox-item" style="padding: 0; border-radius: 50%;">
-                    <input type="checkbox" id="customCheck">
-                    <div class="md3-checkbox"><span class="material-icons-round">check</span></div>
-                </label>
-                <input type="text" class="outlined-text-field" id="customCharsInput" placeholder="e.g. €£¥§" disabled
-                    aria-label="Custom characters">
-            </div>
-        </div>
-    </main>
-
-    <footer>
-        <span data-i18n="footerText">Built with Material Design 3</span>
-    </footer>
-
-    <div class="snackbar" id="snackbar" role="status" aria-live="polite">
-        <span class="material-icons-round snackbar-icon">check_circle</span>
-        <span id="snackbarText" data-i18n="copiedMsg">Password copied to clipboard!</span>
+<body data-page="pgen">
+<!-- @noscript -->
+    <a class="md-skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
+    <div class="md-noscript-only" data-k-static="noscript">
+      <ul>
+    <li><a href="../">Home · Главная</a></li>
+    <li><a href="../about/">About · О сайте</a></li>
+    <li><a href="../projects/">Projects · Проекты</a></li>
+    <li><a href="../contact/">Contact · Контакты</a></li>
+    <li><a href="../pgen/" aria-current="page">Password generator</a></li>
+    <li><a href="../uuid/">UUID</a></li>
+    <li><a href="../base64/">Base64</a></li>
+    <li><a href="../binclock/">Binary clock</a></li>
+    <li><a href="../hello/">Hello</a></li>
+    <li><a href="../tokens/">Design tokens</a></li>
+    <li><a href="../settings/">Settings · Настройки</a></li>
+      </ul>
     </div>
-    <script src="script.js"></script>
-</body>
+    <!-- /@noscript -->
 
+<div class="md-page">
+  <main id="main">
+    <div class="md-container">
+      <div class="md-tool md-tool--split">
+        <section class="md-stack" aria-labelledby="pgen-out-title">
+          <h1 class="md-headline-medium" id="pgen-out-title" data-i18n="pgen.title"></h1>
+
+          <p class="md-visually-hidden" id="pgen-live" role="status" aria-live="polite"></p>
+
+          <div class="md-output" id="pgen-output" data-i18n-aria="pgen.outLabel"></div>
+
+          <div class="md-meter" id="pgen-meter" data-level="0">
+            <div class="md-meter__track" aria-hidden="true">
+              <span class="md-meter__seg"></span><span class="md-meter__seg"></span>
+              <span class="md-meter__seg"></span><span class="md-meter__seg"></span>
+            </div>
+            <div class="md-meter__label">
+              <span id="pgen-strength"></span>
+              <span id="pgen-entropy"></span>
+            </div>
+          </div>
+
+          <div class="md-inline">
+            <button type="button" class="md-button md-button--filled" id="pgen-refresh">
+              <svg class="md-button__icon" aria-hidden="true"><use href="../shared/icons.svg#i-refresh"/></svg>
+              <span data-i18n="pgen.refresh"></span>
+            </button>
+            <button type="button" class="md-button md-button--tonal" id="pgen-copy">
+              <svg class="md-button__icon" aria-hidden="true"><use href="../shared/icons.svg#i-copy"/></svg>
+              <span data-i18n="pgen.copy"></span>
+            </button>
+          </div>
+
+          <section class="md-panel md-js-only" aria-labelledby="pgen-history-title">
+            <div class="md-inline" style="justify-content:space-between">
+              <h2 class="md-panel__title" id="pgen-history-title" data-i18n="pgen.history"></h2>
+              <button type="button" class="md-button md-button--text" id="pgen-history-clear"
+                data-i18n="pgen.clearHistory"></button>
+            </div>
+            <ul class="md-list md-mono" id="pgen-history" style="font-size:13px"></ul>
+          </section>
+        </section>
+
+        <section class="md-stack" aria-labelledby="pgen-opts">
+          <h2 class="md-headline-small" id="pgen-opts" data-i18n="pgen.sets" style="font-size:20px"></h2>
+
+          <div class="md-panel">
+            <label class="md-field">
+              <span class="md-field__label">
+                <span data-i18n="pgen.length"></span>:
+                <output id="pgen-length-out">16</output>
+              </span>
+              <input type="range" class="md-range" id="pgen-length" min="4" max="128" value="16" step="1">
+            </label>
+
+            <fieldset class="md-list" style="border:0;margin:0;padding:0">
+              <legend class="md-visually-hidden" data-i18n="pgen.charsets"></legend>
+              <label class="md-check"><input type="checkbox" data-set="lower" checked>
+                <span data-i18n="pgen.lowercase"></span></label>
+              <label class="md-check"><input type="checkbox" data-set="upper" checked>
+                <span data-i18n="pgen.uppercase"></span></label>
+              <label class="md-check"><input type="checkbox" data-set="digits" checked>
+                <span data-i18n="pgen.numbers"></span></label>
+              <label class="md-check"><input type="checkbox" data-set="symbols" checked>
+                <span data-i18n="pgen.special"></span></label>
+            </fieldset>
+
+            <div class="md-divider"></div>
+
+            <label class="md-check"><input type="checkbox" id="pgen-avoid">
+              <span data-i18n="pgen.avoidAmbiguous"></span></label>
+            <p class="md-body-small" id="pgen-avoid-note" style="color:var(--md-sys-color-on-surface-variant)">
+              <span data-i18n="pgen.ambiguousNote"></span>
+            </p>
+            <label class="md-check"><input type="checkbox" id="pgen-auto">
+              <span data-i18n="pgen.regen"></span></label>
+
+            <label class="md-field">
+              <span class="md-field__label" data-i18n="pgen.custom"></span>
+              <input class="md-field__input md-mono" id="pgen-custom" type="text"
+                data-i18n-attr="placeholder:pgen.customPlaceholder" autocomplete="off"
+                spellcheck="false">
+            </label>
+          </div>
+
+          <p class="md-body-small" style="color:var(--md-sys-color-on-surface-variant)"
+            data-i18n="pgen.entropyHint"></p>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
 </html>

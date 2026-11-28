@@ -1,172 +1,140 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UUID v4 Generator</title>
-    <link rel="apple-touch-icon" sizes="180x180" href="/ktools/icon/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/ktools/icon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/ktools/icon/favicon-16x16.png">
-    <link rel="manifest" href="/ktools/icon/site.webmanifest">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap"
-        rel="stylesheet">
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>UUID v4 generator — k</title>
+    <meta name="description" content="Generate and validate random UUIDs.">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#fffbfe" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#141218" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#fffbfe">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <link rel="alternate" hreflang="x-default" href="../uuid/">
+    <link rel="alternate" hreflang="en" href="../uuid/?lang=en">
+    <link rel="alternate" hreflang="ru" href="../uuid/?lang=ru">
+    <link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../icon/favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="../icon/apple-touch-icon.png">
+    <link rel="manifest" href="../icon/site.webmanifest">
+    <link rel="stylesheet" href="../shared/css/tokens.css">
+    <link rel="stylesheet" href="../shared/css/base.css">
+    <link rel="stylesheet" href="../shared/css/components.css">
+    <link rel="stylesheet" href="../shared/css/pages.css">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="UUID v4 generator — k">
+    <meta property="og:description" content="Generate and validate random UUIDs.">
+    <meta property="og:site_name" content="k">
+    <meta name="twitter:card" content="summary">
+    <script>(function () {var lang = null;try {var s = JSON.parse(localStorage.getItem("k:settings") || "null");if (s && (s.lang === "ru" || s.lang === "en")) lang = s.lang;} catch (e) {}var r = document.documentElement;if (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) r.setAttribute("data-theme", "dark");if (lang) r.setAttribute("lang", lang);})();</script>
+    <script type="module" src="../shared/js/shell.js"></script>
+    <script type="module" src="uuid.js"></script>
 </head>
 
-<body>
-
-    <header class="top-app-bar">
-        <button class="icon-button" onclick="history.back()" aria-label="Back">
-            <span class="material-icons-round">arrow_back</span>
-        </button>
-        <span class="top-app-bar-title" data-i18n="pageTitle">UUID v4 Generator</span>
-        <div class="top-app-bar-actions">
-            <div class="lang-select-wrapper">
-                <select class="lang-select" id="langSelect" aria-label="Language">
-                    <option value="en">EN</option>
-                    <option value="ru">RU</option>
-                </select>
-                <span class="material-icons-round lang-select-icon">expand_more</span>
-            </div>
-            <button class="icon-button" id="themeToggle" aria-label="Toggle theme">
-                <span class="material-icons-round" id="themeIcon">light_mode</span>
-            </button>
-        </div>
-    </header>
-
-    <main>
-        <a class="back-link" href="/ktools/home">
-            <span class="material-icons-round">home</span>
-            <span data-i18n="backLink">Home</span>
-        </a>
-
-        <div class="page-header">
-            <h1 data-i18n="pageTitle">UUID v4 Generator</h1>
-            <p data-i18n="pageDesc">Generate RFC 4122-compliant version 4 UUIDs using cryptographically secure random
-                values.</p>
-        </div>
-
-        <!-- MAIN UUID DISPLAY -->
-        <div class="uuid-hero-card">
-            <div class="uuid-label" data-i18n="currentLabel">Current UUID</div>
-            <div class="uuid-display" id="uuidDisplay" title="Click to select all">—</div>
-            <div class="uuid-meta">
-                <div class="uuid-meta-item">
-                    <span class="material-icons-round">security</span>
-                    <span data-i18n="metaVersion">Version 4</span>
-                </div>
-                <div class="uuid-meta-item">
-                    <span class="material-icons-round">shuffle</span>
-                    <span data-i18n="metaRandom">Cryptographically random</span>
-                </div>
-                <div class="uuid-meta-item">
-                    <span class="material-icons-round">schedule</span>
-                    <span id="genTime">—</span>
-                </div>
-            </div>
-            <div class="uuid-actions">
-                <button class="btn-tonal" id="refreshBtn">
-                    <span class="material-icons-round">refresh</span>
-                    <span data-i18n="refreshBtn">Refresh</span>
-                </button>
-                <button class="btn-filled" id="copyBtn">
-                    <span class="material-icons-round" id="copyIcon">content_copy</span>
-                    <span data-i18n="copyBtn">Copy</span>
-                </button>
-                <button class="btn-outlined" id="upperBtn">
-                    <span class="material-icons-round">text_fields</span>
-                    <span id="upperBtnText" data-i18n="upperBtn">UPPER</span>
-                </button>
-            </div>
-        </div>
-
-        <!-- FORMAT -->
-        <div class="card">
-            <div class="card-title" data-i18n="formatLabel">Output format</div>
-            <div class="chips-row" id="formatChips">
-                <button class="chip selected" data-format="standard">
-                    <span class="material-icons-round">tag</span>
-                    <span data-i18n="fmtStandard">Standard</span>
-                </button>
-                <button class="chip" data-format="braces">
-                    <span>{ }</span>
-                    <span data-i18n="fmtBraces">Braces</span>
-                </button>
-                <button class="chip" data-format="no-hyphens">
-                    <span class="material-icons-round">remove</span>
-                    <span data-i18n="fmtNoHyphens">No hyphens</span>
-                </button>
-                <button class="chip" data-format="urn">
-                    <span class="material-icons-round">link</span>
-                    <span>URN</span>
-                </button>
-            </div>
-        </div>
-
-        <!-- BATCH GENERATE -->
-        <div class="card">
-            <div class="card-title" data-i18n="batchLabel">Batch generate</div>
-            <div class="count-row" style="margin-bottom: 16px;">
-                <span class="count-label" data-i18n="countLabel">Count</span>
-                <div class="count-stepper">
-                    <button id="countDown" aria-label="Decrease">
-                        <span class="material-icons-round">remove</span>
-                    </button>
-                    <span class="count-value" id="countValue">5</span>
-                    <button id="countUp" aria-label="Increase">
-                        <span class="material-icons-round">add</span>
-                    </button>
-                </div>
-            </div>
-            <div class="batch-list" id="batchList"></div>
-            <div class="batch-actions">
-                <button class="btn-tonal" id="batchGenBtn">
-                    <span class="material-icons-round">auto_awesome</span>
-                    <span data-i18n="batchGenBtn">Generate batch</span>
-                </button>
-                <button class="btn-outlined" id="batchCopyAllBtn">
-                    <span class="material-icons-round">library_add_check</span>
-                    <span data-i18n="batchCopyAll">Copy all</span>
-                </button>
-            </div>
-        </div>
-
-        <!-- VALIDATE -->
-        <div class="card">
-            <div class="card-title" data-i18n="validateLabel">Validate UUID</div>
-            <div class="validate-input-row">
-                <input type="text" class="outlined-field" id="validateInput" placeholder="Paste a UUID to validate…"
-                    data-i18n-placeholder="validatePlaceholder" spellcheck="false" autocomplete="off">
-                <button class="btn-tonal" id="validateBtn" style="white-space: nowrap;">
-                    <span class="material-icons-round">verified</span>
-                    <span data-i18n="validateBtn">Check</span>
-                </button>
-            </div>
-            <div class="validate-result" id="validateResult">
-                <span class="material-icons-round" id="validateIcon">check_circle</span>
-                <div>
-                    <div id="validateMsg"></div>
-                    <div class="validate-detail" id="validateDetail"></div>
-                </div>
-            </div>
-        </div>
-    </main>
-
-    <footer>
-        <span data-i18n="footerText">Built with Material Design 3</span>
-    </footer>
-
-    <div class="snackbar" id="snackbar" role="status" aria-live="polite">
-        <span class="material-icons-round">check_circle</span>
-        <span id="snackbarText"></span>
+<body data-page="uuid">
+<!-- @noscript -->
+    <a class="md-skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
+    <div class="md-noscript-only" data-k-static="noscript">
+      <ul>
+    <li><a href="../">Home · Главная</a></li>
+    <li><a href="../about/">About · О сайте</a></li>
+    <li><a href="../projects/">Projects · Проекты</a></li>
+    <li><a href="../contact/">Contact · Контакты</a></li>
+    <li><a href="../pgen/">Password generator</a></li>
+    <li><a href="../uuid/" aria-current="page">UUID</a></li>
+    <li><a href="../base64/">Base64</a></li>
+    <li><a href="../binclock/">Binary clock</a></li>
+    <li><a href="../hello/">Hello</a></li>
+    <li><a href="../tokens/">Design tokens</a></li>
+    <li><a href="../settings/">Settings · Настройки</a></li>
+      </ul>
     </div>
+    <!-- /@noscript -->
 
-    <script src="script.js"></script>
+<div class="md-page">
+  <main id="main">
+    <div class="md-container">
+      <div class="md-tool">
+        <section class="md-stack" aria-labelledby="uuid-title">
+          <div>
+            <h1 class="md-headline-medium" id="uuid-title" data-i18n="uuid.title"></h1>
+            <p class="md-body-medium" style="color:var(--md-sys-color-on-surface-variant);margin-top:4px">
+              <span data-i18n="uuid.version"></span> · <span data-i18n="uuid.random"></span>
+            </p>
+          </div>
+
+          <p class="md-visually-hidden" role="status" aria-live="polite" id="uuid-live"></p>
+
+          <div class="md-output" id="uuid-output" data-i18n-aria="uuid.current"></div>
+
+          <div class="md-inline">
+            <button type="button" class="md-button md-button--filled" id="uuid-refresh">
+              <svg class="md-button__icon" aria-hidden="true"><use href="../shared/icons.svg#i-refresh"/></svg>
+              <span data-i18n="uuid.refresh"></span>
+            </button>
+            <button type="button" class="md-button md-button--tonal" id="uuid-copy">
+              <svg class="md-button__icon" aria-hidden="true"><use href="../shared/icons.svg#i-copy"/></svg>
+              <span data-i18n="uuid.copy"></span>
+            </button>
+            <button type="button" class="md-button md-button--text" id="uuid-case"
+              aria-pressed="false"><span data-i18n="uuid.upper"></span></button>
+          </div>
+
+          <div class="md-panel">
+            <p class="md-panel__title" data-i18n="uuid.format"></p>
+            <div class="md-segment-group" id="uuid-format" role="radiogroup"
+              data-i18n-attr="aria-label:uuid.format">
+              <label class="md-segment">
+                <input type="radio" name="uuid-format" value="standard" class="md-visually-hidden" checked>
+                <span data-i18n="uuid.fmtStandard"></span>
+              </label>
+              <label class="md-segment">
+                <input type="radio" name="uuid-format" value="braces" class="md-visually-hidden">
+                <span data-i18n="uuid.fmtBraces"></span>
+              </label>
+              <label class="md-segment">
+                <input type="radio" name="uuid-format" value="nohyphens" class="md-visually-hidden">
+                <span data-i18n="uuid.fmtNoHyphens"></span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <div class="md-stack" style="min-width:0">
+          <section class="md-panel" aria-labelledby="uuid-batch-title">
+            <h2 class="md-panel__title" id="uuid-batch-title" data-i18n="uuid.batch"></h2>
+            <div class="md-split-row">
+              <label class="md-field" style="flex:1 1 120px">
+                <span class="md-field__label" data-i18n="uuid.count"></span>
+                <input class="md-field__input" id="uuid-count" type="number" min="1" max="100" value="10"
+                  inputmode="numeric">
+              </label>
+              <button type="button" class="md-button md-button--tonal" id="uuid-generate"
+                data-i18n="uuid.generate"></button>
+            </div>
+            <ul class="md-output md-output--small md-list" id="uuid-batch" aria-live="polite"></ul>
+            <button type="button" class="md-button md-button--text" id="uuid-copy-all"
+              data-i18n="uuid.copyAll" disabled></button>
+          </section>
+
+          <section class="md-panel" aria-labelledby="uuid-validate-title">
+            <h2 class="md-panel__title" id="uuid-validate-title" data-i18n="uuid.validate"></h2>
+            <div class="md-split-row">
+              <label class="md-field" style="flex:1 1 180px">
+                <span class="md-visually-hidden" data-i18n="uuid.validate"></span>
+                <input class="md-field__input md-mono" id="uuid-input"
+                  data-i18n-attr="placeholder:uuid.validatePlaceholder" spellcheck="false"
+                  autocomplete="off">
+              </label>
+              <button type="button" class="md-button md-button--outlined" id="uuid-check"
+                data-i18n="uuid.check"></button>
+            </div>
+            <p class="md-body-medium" id="uuid-result" role="status" aria-live="polite" hidden></p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
 </body>
-
 </html>

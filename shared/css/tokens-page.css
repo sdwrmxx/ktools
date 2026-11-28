@@ -1,0 +1,12 @@
+/* styles for tokens.css explorer + playground */
+.md-token-section { padding-block: 20px; }
+.md-token-section h2 { font-size: 20px; margin-bottom: 4px; }
+.md-token-section p { color: var(--md-sys-color-on-surface-variant); font-size: 13px; margin-bottom: 12px; }
+.md-accent-chip { display: inline-block; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--md-sys-color-outline); vertical-align: middle; }
+.md-live-card { display: grid; gap: 12px; }
+.md-live-card .md-inline { flex-wrap: wrap; }
+.md-preview-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.md-motion-demo { height: 12px; border-radius: 6px; background: var(--md-sys-color-primary); width: 40%; transition-property: width; transition-timing-function: var(--demo-ease, linear); transition-duration: var(--demo-dur, 300ms); }
+.md-motion-demo:hover, .md-motion-demo:focus { width: 100%; }
+.md-state-swatch { display: grid; place-items: center; height: 56px; border-radius: 12px; position: relative; overflow: hidden; border: 1px solid var(--md-sys-color-outline-variant); color: var(--md-sys-color-on-surface); }
+.md-state-swatch::after { content: ""; position: absolute; inset: 0; background: var(--md-sys-color-primary); opacity: var(--layer, 0); }

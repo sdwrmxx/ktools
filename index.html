@@ -1,21 +1,153 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="refresh" content="0; url=/ktools/home/" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/ktools/icon/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/ktools/icon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/ktools/icon/favicon-16x16.png">
-    <!-- <link rel="manifest" href="/icon/site.webmanifest"> -->
-    <title>Redirecting...</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>k</title>
+    <meta name="description" content="Small experiments, tools and pages.">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#fffbfe" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#141218" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#fffbfe">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <link rel="alternate" hreflang="x-default" href="">
+    <link rel="alternate" hreflang="en" href="?lang=en">
+    <link rel="alternate" hreflang="ru" href="?lang=ru">
+    <link rel="icon" href="shared/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="icon/favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="icon/apple-touch-icon.png">
+    <link rel="manifest" href="icon/site.webmanifest">
+    <link rel="stylesheet" href="shared/css/tokens.css">
+    <link rel="stylesheet" href="shared/css/base.css">
+    <link rel="stylesheet" href="shared/css/components.css">
+    <link rel="stylesheet" href="shared/css/pages.css">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="k">
+    <meta property="og:description" content="Small experiments, tools and pages.">
+    <meta property="og:site_name" content="k">
+    <meta name="twitter:card" content="summary">
+    <script>(function () {var lang = null;try {var s = JSON.parse(localStorage.getItem("k:settings") || "null");if (s && (s.lang === "ru" || s.lang === "en")) lang = s.lang;} catch (e) {}var r = document.documentElement;if (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) r.setAttribute("data-theme", "dark");if (lang) r.setAttribute("lang", lang);})();</script>
+    <script type="module" src="shared/js/shell.js"></script>
 </head>
 
-<body>
-    <p>If you are not redirected automatically, <a href="/ktools/home/">click here</a>.</p>
-    <script>
-        window.location.href = "/ktools/home/";
-    </script>
-</body>
+<body data-page="home">
+<!-- @noscript -->
+    <a class="md-skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
+    <div class="md-noscript-only" data-k-static="noscript">
+      <ul>
+    <li><a href="" aria-current="page">Home · Главная</a></li>
+    <li><a href="about/">About · О сайте</a></li>
+    <li><a href="projects/">Projects · Проекты</a></li>
+    <li><a href="contact/">Contact · Контакты</a></li>
+    <li><a href="pgen/">Password generator</a></li>
+    <li><a href="uuid/">UUID</a></li>
+    <li><a href="base64/">Base64</a></li>
+    <li><a href="binclock/">Binary clock</a></li>
+    <li><a href="hello/">Hello</a></li>
+    <li><a href="tokens/">Design tokens</a></li>
+    <li><a href="settings/">Settings · Настройки</a></li>
+      </ul>
+    </div>
+    <!-- /@noscript -->
 
+<div class="md-page">
+  <a class="md-skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
+
+  <main id="main">
+    <section class="md-hero">
+      <div class="md-container">
+        <div class="md-hero__glow" aria-hidden="true"></div>
+        <span class="md-hero__eyebrow">Material Design 3</span>
+        <h1 class="md-hero__title" data-i18n="home.title">Welcome</h1>
+        <p class="md-hero__lede" data-i18n="home.subtitle"></p>
+        <p class="md-hero__lede md-body-large" data-i18n="home.lede2" style="margin-top:8px"></p>
+        <div class="md-hero__actions">
+          <a class="md-button md-button--filled" href="pgen/">
+            <svg class="md-button__icon" aria-hidden="true"><use href="shared/icons.svg#i-key"/></svg>
+            <span data-i18n="nav.pgen"></span>
+          </a>
+          <a class="md-button md-button--tonal" href="projects/">
+            <span data-i18n="nav.projects"></span>
+          </a>
+          <a class="md-button md-button--text" href="settings/">
+            <span data-i18n="nav.settings"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="md-container">
+      <section class="md-section" aria-labelledby="home-tools">
+        <div class="md-section__head">
+          <h2 class="md-section__title" id="home-tools" data-i18n="home.tools"></h2>
+          <a class="md-button md-button--text" href="projects/" data-i18n="home.more"></a>
+        </div>
+        <div class="md-grid">
+          <a class="md-card md-card--elevated md-card--interactive md-card--link" href="pgen/">
+            <span class="md-card__icon"><svg aria-hidden="true"><use href="shared/icons.svg#i-key"/></svg></span>
+            <span class="md-card__title md-title-medium" data-i18n="projects.pgenTitle"></span>
+            <span class="md-card__subtitle md-body-medium" data-i18n="home.pgenDesc"></span>
+          </a>
+          <a class="md-card md-card--elevated md-card--interactive md-card--link" href="uuid/">
+            <span class="md-card__icon"><svg aria-hidden="true"><use href="shared/icons.svg#i-tag"/></svg></span>
+            <span class="md-card__title md-title-medium" data-i18n="projects.uuidTitle"></span>
+            <span class="md-card__subtitle md-body-medium" data-i18n="home.uuidDesc"></span>
+          </a>
+          <a class="md-card md-card--elevated md-card--interactive md-card--link" href="base64/">
+            <span class="md-card__icon"><svg aria-hidden="true"><use href="shared/icons.svg#i-code"/></svg></span>
+            <span class="md-card__title md-title-medium" data-i18n="projects.base64Title"></span>
+            <span class="md-card__subtitle md-body-medium" data-i18n="home.base64Desc"></span>
+          </a>
+          <a class="md-card md-card--elevated md-card--interactive md-card--link" href="binclock/">
+            <span class="md-card__icon"><svg aria-hidden="true"><use href="shared/icons.svg#i-clock"/></svg></span>
+            <span class="md-card__title md-title-medium" data-i18n="projects.binclockTitle"></span>
+            <span class="md-card__subtitle md-body-medium" data-i18n="home.binclockDesc"></span>
+          </a>
+          <a class="md-card md-card--elevated md-card--interactive md-card--link" href="hello/">
+            <span class="md-card__icon"><svg aria-hidden="true"><use href="shared/icons.svg#i-wave"/></svg></span>
+            <span class="md-card__title md-title-medium" data-i18n="projects.hellotTitle"></span>
+            <span class="md-card__subtitle md-body-medium" data-i18n="home.helloDesc"></span>
+          </a>
+          <a class="md-card md-card--elevated md-card--interactive md-card--link" href="tokens/">
+            <span class="md-card__icon"><svg aria-hidden="true"><use href="shared/icons.svg#i-palette"/></svg></span>
+            <span class="md-card__title md-title-medium" data-i18n="home.tokens"></span>
+            <span class="md-card__subtitle md-body-medium" data-i18n="home.tokensDesc"></span>
+          </a>
+        </div>
+      </section>
+
+      <section class="md-section" aria-labelledby="home-pages">
+        <div class="md-section__head">
+          <h2 class="md-section__title" id="home-pages" data-i18n="home.pages"></h2>
+        </div>
+        <div class="md-grid">
+          <a class="md-card md-card--outlined md-card--interactive md-card--link" href="about/">
+            <span class="md-card__title md-title-medium" data-i18n="home.about"></span>
+            <span class="md-card__subtitle md-body-medium" data-i18n="home.aboutDesc"></span>
+          </a>
+          <a class="md-card md-card--outlined md-card--interactive md-card--link" href="projects/">
+            <span class="md-card__title md-title-medium" data-i18n="home.projects"></span>
+            <span class="md-card__subtitle md-body-medium" data-i18n="home.projectsDesc"></span>
+          </a>
+          <a class="md-card md-card--outlined md-card--interactive md-card--link" href="contact/">
+            <span class="md-card__title md-title-medium" data-i18n="home.contact"></span>
+            <span class="md-card__subtitle md-body-medium" data-i18n="home.contactDesc"></span>
+          </a>
+          <a class="md-card md-card--outlined md-card--interactive md-card--link" href="settings/">
+            <span class="md-card__title md-title-medium" data-i18n="nav.settings"></span>
+            <span class="md-card__subtitle md-body-medium" data-i18n="home.settingsDesc"></span>
+          </a>
+          <a class="md-card md-card--outlined md-card--interactive md-card--link"
+             href="https://github.com/sdwrmxx" target="_blank" rel="noopener noreferrer">
+            <span class="md-card__title md-title-medium" data-i18n="home.github"></span>
+            <span class="md-card__subtitle md-body-medium" data-i18n="home.githubDesc"></span>
+            <span class="md-card__meta"><span data-i18n="projects.open"></span>
+              <svg aria-hidden="true"><use href="shared/icons.svg#i-link"/></svg></span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
 </html>
